@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BO-SOL | A-to-Z Content Creation & Digital Services Agency</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Crisp Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        obsidian: '#0B0F19',
+                        cardDark: '#111827',
+                        accentCyan: '#06B6D4',
+                        accentIndigo: '#6366F1',
+                        accentAmber: '#F59E0B',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #0B0F19;
+            color: #F8FAFC;
+            overflow-x: hidden;
+        }
+
+        /* Subtle Ambient Glow Effects */
+        .hero-glow {
+            background: radial-gradient(circle at 50% 0%, rgba(6, 182, 212, 0.16) 0%, rgba(99, 102, 241, 0.08) 45%, rgba(11, 15, 25, 0) 75%);
+        }
+
+        .glass-panel {
+            background: rgba(17, 24, 39, 0.72);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .glass-card {
+            background: linear-gradient(145deg, rgba(24, 33, 52, 0.65), rgba(15, 23, 42, 0.85));
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .glass-card:hover {
+            border-color: rgba(6, 182, 212, 0.45);
+            transform: translateY(-4px);
+            box-shadow: 0 20px 35px -15px rgba(6, 182, 212, 0.18);
+        }
+
+        /* Custom Date Input Icon Color for Dark Mode */
+        input[type="date"]::-webkit-calendar-picker-indicator {
+            filter: invert(1);
+            cursor: pointer;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0B0F19;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1E293B;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #06B6D4;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-cyan-500 selection:text-white">
+
+    <!-- Toast Notification Container (Replaces alert()) -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-3 pointer-events-none"></div>
+
+    <!-- Navigation Header -->
+    <header class="sticky top-0 z-40 glass-panel border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Brand Logo Area (Fitted cleanly to navbar height without cropping or distortion) -->
+                <a href="#" class="flex items-center gap-3.5 group">
+                    <div class="relative w-12 h-12 rounded-xl bg-[#09090B] border border-white/15 shadow-lg shadow-black/50 overflow-hidden flex items-center justify-center shrink-0 group-hover:border-cyan-400/50 transition">
+                        <img 
+                            src="BO-SOL.jpeg" 
+                            alt="BO-SOL Emblem" 
+                            class="w-full h-full object-cover object-[50%_28%] scale-125"
+                            onerror="this.style.display='none'; document.getElementById('nav-fallback-svg').classList.remove('hidden');"
+                        >
+                        <!-- Fallback 4-Point Metallic Star SVG matching BO-SOL.jpeg -->
+                        <svg id="nav-fallback-svg" class="hidden w-7 h-7" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M32 4L38.5 25.5L60 32L38.5 38.5L32 60L25.5 38.5L4 32L25.5 25.5L32 4Z" fill="url(#star_nav_grad)" stroke="#E2E8F0" stroke-width="1.5"/>
+                            <path d="M32 4V60M4 32H60" stroke="#09090B" stroke-width="1.5"/>
+                            <defs>
+                                <linearGradient id="star_nav_grad" x1="4" y1="4" x2="60" y2="60" gradientUnits="userSpaceOnUse">
+                                    <stop stop-color="#FFFFFF"/>
+                                    <stop offset="0.5" stop-color="#94A3B8"/>
+                                    <stop offset="1" stop-color="#334155"/>
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                    </div>
+                    <div class="flex flex-col justify-center">
+                        <span class="font-display font-extrabold text-xl sm:text-2xl tracking-[0.12em] text-white leading-none">BO-SOL</span>
+                        <span class="text-[10px] uppercase tracking-[0.22em] text-slate-400 font-semibold mt-1">A-to-Z Agency</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
+                    <a href="#about" class="hover:text-cyan-400 transition">About Us</a>
+                    <a href="#services" class="hover:text-cyan-400 transition">Services</a>
+                    <a href="#action-portal" onclick="switchTab('client')" class="hover:text-cyan-400 transition">Request a Service</a>
+                    <a href="#action-portal" onclick="switchTab('career')" class="hover:text-amber-400 transition">Careers / Join Us</a>
+                    <a href="#contact" class="hover:text-cyan-400 transition">Contact</a>
+                </nav>
+
+                <!-- Desktop Action Buttons -->
+                <div class="hidden md:flex items-center gap-3">
+                    <a href="#action-portal" onclick="switchTab('career')" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-amber-300 bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/30 transition">
+                        Join Team
+                    </a>
+                    <a href="#action-portal" onclick="switchTab('client')" class="px-5 py-2.5 rounded-xl text-sm font-semibold text-white bg-gradient-to-r from-cyan-500 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500 shadow-lg shadow-cyan-500/25 transition">
+                        Start Project
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="md:hidden p-2.5 rounded-xl bg-white/5 border border-white/10 text-slate-200 hover:text-cyan-400">
+                    <i class="fa-solid fa-bars text-lg"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobile-menu" class="hidden md:hidden border-t border-white/10 bg-obsidian/95 px-4 pt-3 pb-6 space-y-2">
+            <a href="#about" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-xl text-slate-200 hover:bg-white/5 font-medium">About BO-SOL</a>
+            <a href="#services" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-xl text-slate-200 hover:bg-white/5 font-medium">A-to-Z Services</a>
+            <a href="#action-portal" onclick="switchTab('client'); toggleMobileMenu()" class="block px-4 py-3 rounded-xl text-cyan-400 bg-cyan-500/10 font-semibold">Request a Service (Clients)</a>
+            <a href="#action-portal" onclick="switchTab('career'); toggleMobileMenu()" class="block px-4 py-3 rounded-xl text-amber-400 bg-amber-500/10 font-semibold">Apply for a Job (Careers)</a>
+            <a href="#contact" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-xl text-slate-200 hover:bg-white/5 font-medium">Direct Contact</a>
+        </div>
+    </header>
+
+    <!-- Hero Section & Company Description -->
+    <section id="about" class="relative hero-glow pt-16 pb-20 sm:pt-24 sm:pb-28 border-b border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                <!-- Left Column: Copy & CTAs -->
+                <div class="lg:col-span-7 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-500/25 text-cyan-300 text-xs sm:text-sm font-semibold mb-6">
+                        <i class="fa-solid fa-sparkles text-amber-400"></i>
+                        <span>Complete A-to-Z Creative & Digital Assistance</span>
+                    </div>
+
+                    <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.12] mb-6">
+                        From Your First Idea to a <span class="bg-gradient-to-r from-cyan-400 via-indigo-400 to-amber-300 bg-clip-text text-transparent">Seamless Final Product.</span>
+                    </h1>
+
+                    <!-- Core English Company Description -->
+                    <p class="text-base sm:text-lg text-slate-300 leading-relaxed mb-8 max-w-2xl mx-auto lg:mx-0">
+                        <strong class="text-white">BO-SOL</strong> is a dedicated agency that empowers anyone looking to launch their content creation journey or scale their business services in society. Our team provides complete <span class="text-cyan-400 font-semibold">A-to-Z assistance</span>—backed by specialized professionals committed to ensuring a smooth, seamless process from your initial concept to the final product you envision.
+                    </p>
+
+                    <!-- Dual Pathway CTA Buttons -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                        <a href="#action-portal" onclick="switchTab('client')" class="w-full sm:w-auto px-7 py-4 rounded-2xl font-bold text-white bg-gradient-to-r from-cyan-500 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500 shadow-xl shadow-cyan-500/25 flex items-center justify-center gap-3 transition transform hover:-translate-y-0.5">
+                            <i class="fa-solid fa-rocket"></i>
+                            <span>Request a Service</span>
+                        </a>
+                        <a href="#action-portal" onclick="switchTab('career')" class="w-full sm:w-auto px-7 py-4 rounded-2xl font-bold text-amber-300 bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/30 flex items-center justify-center gap-3 transition transform hover:-translate-y-0.5">
+                            <i class="fa-solid fa-briefcase"></i>
+                            <span>Join Our Team (Careers)</span>
+                        </a>
+                    </div>
+
+                    <!-- Trust Metrics -->
+                    <div class="grid grid-cols-3 gap-4 mt-12 pt-8 border-t border-white/10 max-w-lg mx-auto lg:mx-0">
+                        <div>
+                            <div class="font-display text-2xl sm:text-3xl font-extrabold text-white">A → Z</div>
+                            <div class="text-xs sm:text-sm text-slate-400 mt-1">Full Assistance</div>
+                        </div>
+                        <div>
+                            <div class="font-display text-2xl sm:text-3xl font-extrabold text-cyan-400">100%</div>
+                            <div class="text-xs sm:text-sm text-slate-400 mt-1">Smooth Workflow</div>
+                        </div>
+                        <div>
+                            <div class="font-display text-2xl sm:text-3xl font-extrabold text-amber-400">24/7</div>
+                            <div class="text-xs sm:text-sm text-slate-400 mt-1">Dedicated Team</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Interactive Brand Showcase Card -->
+                <div class="lg:col-span-5">
+                    <div class="glass-panel rounded-3xl p-6 sm:p-8 relative overflow-hidden border border-white/10 shadow-2xl">
+                        <div class="absolute -top-24 -right-24 w-48 h-48 bg-cyan-500/20 rounded-full blur-3xl"></div>
+                        <div class="absolute -bottom-24 -left-24 w-48 h-48 bg-indigo-500/20 rounded-full blur-3xl"></div>
+
+                        <!-- Live Company Logo Showcase Box -->
+                        <div class="relative z-10 flex flex-col items-center text-center">
+                            <div class="w-full flex items-center justify-between mb-4">
+                                <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Official Brand Identity</span>
+                                <span class="inline-flex items-center gap-1.5 text-xs text-slate-300 font-medium">
+                                    <span class="w-2 h-2 rounded-full bg-cyan-400"></span> Verified Agency
+                                </span>
+                            </div>
+
+                            <!-- Uncropped Portrait Container Matching BO-SOL.jpeg -->
+                            <div class="w-full max-w-[240px] aspect-[3/4] rounded-2xl bg-[#09090B] border border-white/15 flex items-center justify-center overflow-hidden mb-6 shadow-[0_0_40px_rgba(255,255,255,0.06)] relative">
+                                <img 
+                                    src="BO-SOL.jpeg" 
+                                    alt="BO-SOL Official Logo" 
+                                    class="w-full h-full object-contain"
+                                    onerror="this.style.display='none'; document.getElementById('hero-fallback-svg').classList.remove('hidden');"
+                                >
+                                <!-- Fallback Full Emblem + Typography SVG matching BO-SOL.jpeg -->
+                                <div id="hero-fallback-svg" class="hidden flex flex-col items-center justify-center p-6">
+                                    <svg class="w-28 h-28 mb-4" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M50 6L60 40L94 50L60 60L50 94L40 60L6 50L40 40L50 6Z" fill="url(#hero_star_grad)" stroke="#CBD5E1" stroke-width="1.5"/>
+                                        <path d="M50 6V94M6 50H94" stroke="#09090B" stroke-width="2"/>
+                                        <defs>
+                                            <linearGradient id="hero_star_grad" x1="6" y1="6" x2="94" y2="94" gradientUnits="userSpaceOnUse">
+                                                <stop stop-color="#FFFFFF"/>
+                                                <stop offset="0.55" stop-color="#94A3B8"/>
+                                                <stop offset="1" stop-color="#1E293B"/>
+                                            </linearGradient>
+                                        </defs>
+                                    </svg>
+                                    <span class="font-display font-extrabold text-3xl tracking-[0.15em] text-white">BO-SOL</span>
+                                </div>
+                            </div>
+
+                            <h3 class="font-display font-bold text-xl text-white mb-2">Why Choose BO-SOL?</h3>
+                            <p class="text-sm text-slate-300 leading-relaxed mb-6">
+                                Whether you're an aspiring content creator or a growing enterprise, our specialized staff handles the technical, creative, and organizational details so you achieve effortless excellence.
+                            </p>
+
+                            <!-- Quick Direct Contact Badges -->
+                            <div class="w-full space-y-2.5 text-left">
+                                <div class="flex items-center justify-between p-3 rounded-xl bg-white/5 border border-white/10">
+                                    <div class="flex items-center gap-3 overflow-hidden">
+                                        <div class="w-8 h-8 rounded-lg bg-cyan-500/20 text-cyan-400 flex items-center justify-center shrink-0">
+                                            <i class="fa-solid fa-envelope"></i>
+                                        </div>
+                                        <span class="text-xs sm:text-sm font-medium text-slate-200 truncate">kicksterime@gmail.com</span>
+                                    </div>
+                                    <button onclick="copyText('kicksterime@gmail.com', 'Email')" class="px-2.5 py-1 rounded-lg bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-300 text-xs font-semibold shrink-0 transition">
+                                        Copy
+                                    </button>
+                                </div>
+
+                                <div class="flex items-center justify-between p-3 rounded-xl bg-white/5 border border-white/10">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-8 h-8 rounded-lg bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0">
+                                            <i class="fa-brands fa-whatsapp text-base"></i>
+                                        </div>
+                                        <span class="text-xs sm:text-sm font-medium text-slate-200">+212 6127-31788</span>
+                                    </div>
+                                    <button onclick="copyText('+212 6127-31788', 'Phone Number')" class="px-2.5 py-1 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 text-xs font-semibold shrink-0 transition">
+                                        Copy
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section: A-to-Z Assistance -->
+    <section id="services" class="py-20 sm:py-28 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-cyan-400 font-bold text-xs uppercase tracking-[0.2em]">Our Expertise</span>
+                <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-white mt-2 mb-4">
+                    Complete A-to-Z Agency Services
+                </h2>
+                <p class="text-slate-400 text-base sm:text-lg">
+                    Everything a modern creator or business needs under one roof. Select any service below to immediately request assistance from our specialized team.
+                </p>
+            </div>
+
+            <!-- 6 Comprehensive Service Cards -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+                <!-- Service 1: Content Creation A-Z -->
+                <div class="glass-card rounded-3xl p-7 flex flex-col justify-between">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-cyan-500/15 border border-cyan-500/30 text-cyan-400 flex items-center justify-center text-2xl mb-6">
+                            <i class="fa-solid fa-video"></i>
+                        </div>
+                        <h3 class="font-display text-xl font-bold text-white mb-3">Content Creation Launch (A-Z)</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-6">
+                            Want to start creating content on YouTube, TikTok, Instagram, or Twitch? We guide you from niche selection, scriptwriting, and branding all the way to publishing and audience growth.
+                        </p>
+                    </div>
+                    <button onclick="selectServiceAndScroll('Content Creation Launch (A-Z)')" class="w-full py-3 px-4 rounded-xl bg-white/5 hover:bg-cyan-500/20 text-cyan-300 border border-white/10 hover:border-cyan-500/40 text-sm font-semibold flex items-center justify-center gap-2 transition">
+                        <span>Request This Service</span>
+                        <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </button>
+                </div>
+
+                <!-- Service 2: Website Creation & Web Apps -->
+                <div class="glass-card rounded-3xl p-7 flex flex-col justify-between">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-indigo-500/15 border border-indigo-500/30 text-indigo-400 flex items-center justify-center text-2xl mb-6">
+                            <i class="fa-solid fa-code"></i>
+                        </div>
+                        <h3 class="font-display text-xl font-bold text-white mb-3">Website & Platform Creation</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-6">
+                            Custom, high-converting corporate websites, e-commerce stores, portfolios, and landing pages engineered for speed, aesthetics, and seamless mobile performance.
+                        </p>
+                    </div>
+                    <button onclick="selectServiceAndScroll('Website & Platform Creation')" class="w-full py-3 px-4 rounded-xl bg-white/5 hover:bg-indigo-500/20 text-indigo-300 border border-white/10 hover:border-indigo-500/40 text-sm font-semibold flex items-center justify-center gap-2 transition">
+                        <span>Request This Service</span>
+                        <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </button>
+                </div>
+
+                <!-- Service 3: Professional Video Editing & Montage -->
+                <div class="glass-card rounded-3xl p-7 flex flex-col justify-between">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-purple-500/15 border border-purple-500/30 text-purple-400 flex items-center justify-center text-2xl mb-6">
+                            <i class="fa-solid fa-scissors"></i>
+                        </div>
+                        <h3 class="font-display text-xl font-bold text-white mb-3">Video Editing & Montage</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-6">
+                            Dynamic video montage, color grading, sound design, motion graphics, and high-retention short-form Reels/TikToks or long-form YouTube documentaries.
+                        </p>
+                    </div>
+                    <button onclick="selectServiceAndScroll('Video Editing & Montage')" class="w-full py-3 px-4 rounded-xl bg-white/5 hover:bg-purple-500/20 text-purple-300 border border-white/10 hover:border-purple-500/40 text-sm font-semibold flex items-center justify-center gap-2 transition">
+                        <span>Request This Service</span>
+                        <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </button>
+                </div>
+
+                <!-- Service 4: Daily & Weekly Action Plans -->
+                <div class="glass-card rounded-3xl p-7 flex flex-col justify-between">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-amber-500/15 border border-amber-500/30 text-amber-400 flex items-center justify-center text-2xl mb-6">
+                            <i class="fa-solid fa-calendar-check"></i>
+                        </div>
+                        <h3 class="font-display text-xl font-bold text-white mb-3">Daily & Weekly Planning</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-6">
+                            Structured daily and weekly editorial calendars, content roadmaps, task scheduling, and productivity systems so you stay consistent without burnout.
+                        </p>
+                    </div>
+                    <button onclick="selectServiceAndScroll('Daily & Weekly Planning')" class="w-full py-3 px-4 rounded-xl bg-white/5 hover:bg-amber-500/20 text-amber-300 border border-white/10 hover:border-amber-500/40 text-sm font-semibold flex items-center justify-center gap-2 transition">
+                        <span>Request This Service</span>
+                        <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </button>
+                </div>
+
+                <!-- Service 5: Corporate & Business Services -->
+                <div class="glass-card rounded-3xl p-7 flex flex-col justify-between">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 flex items-center justify-center text-2xl mb-6">
+                            <i class="fa-solid fa-building"></i>
+                        </div>
+                        <h3 class="font-display text-xl font-bold text-white mb-3">Business & Society Services</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-6">
+                            Tailored operational, branding, and digital transformation solutions for companies and entrepreneurs looking to establish a commanding presence in society.
+                        </p>
+                    </div>
+                    <button onclick="selectServiceAndScroll('Business & Society Services')" class="w-full py-3 px-4 rounded-xl bg-white/5 hover:bg-emerald-500/20 text-emerald-300 border border-white/10 hover:border-emerald-500/40 text-sm font-semibold flex items-center justify-center gap-2 transition">
+                        <span>Request This Service</span>
+                        <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </button>
+                </div>
+
+                <!-- Service 6: Full Dedicated Virtual Assistance -->
+                <div class="glass-card rounded-3xl p-7 flex flex-col justify-between">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-rose-500/15 border border-rose-500/30 text-rose-400 flex items-center justify-center text-2xl mb-6">
+                            <i class="fa-solid fa-headset"></i>
+                        </div>
+                        <h3 class="font-display text-xl font-bold text-white mb-3">Full Personal & Agency Assistance</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-6">
+                            Whatever assistance task you need—account management, graphic thumbnails, community moderation, or custom workflows—our team handles it smoothly.
+                        </p>
+                    </div>
+                    <button onclick="selectServiceAndScroll('Full Personal & Agency Assistance')" class="w-full py-3 px-4 rounded-xl bg-white/5 hover:bg-rose-500/20 text-rose-300 border border-white/10 hover:border-rose-500/40 text-sm font-semibold flex items-center justify-center gap-2 transition">
+                        <span>Request This Service</span>
+                        <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dual Interactive Portal: Option 1 (Request a Service) & Option 2 (Apply for a Job) -->
+    <section id="action-portal" class="py-20 sm:py-28 bg-slate-950/60 border-y border-white/5 relative">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-10">
+                <span class="text-cyan-400 font-bold text-xs uppercase tracking-[0.2em]">Get Started Today</span>
+                <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-white mt-2 mb-4">
+                    How Would You Like to Work With BO-SOL?
+                </h2>
+                <p class="text-slate-400 text-sm sm:text-base">
+                    Choose your pathway below: submit a service request as a client, or apply to join our growing team of specialists.
+                </p>
+            </div>
+
+            <!-- Interactive Switcher Tabs (Two Options) -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-2xl mx-auto mb-10 p-2 rounded-2xl bg-obsidian border border-white/10">
+                <button id="tab-client-btn" onclick="switchTab('client')" class="py-4 px-6 rounded-xl font-bold text-sm sm:text-base flex items-center justify-center gap-3 transition bg-gradient-to-r from-cyan-500 to-indigo-600 text-white shadow-lg shadow-cyan-500/20">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    <span>Option 1: Request a Service</span>
+                </button>
+                <button id="tab-career-btn" onclick="switchTab('career')" class="py-4 px-6 rounded-xl font-bold text-sm sm:text-base flex items-center justify-center gap-3 transition text-slate-300 hover:text-white hover:bg-white/5">
+                    <i class="fa-solid fa-user-tie"></i>
+                    <span>Option 2: Apply for a Job</span>
+                </button>
+            </div>
+
+            <!-- PANEL 1: CLIENT SERVICE REQUEST FORM -->
+            <div id="panel-client" class="glass-panel rounded-3xl p-6 sm:p-10 border border-cyan-500/20 shadow-2xl">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 mb-8 border-b border-white/10">
+                    <div>
+                        <span class="inline-block px-3 py-1 rounded-full bg-cyan-500/15 text-cyan-300 text-xs font-bold mb-2">Client Onboarding Form</span>
+                        <h3 class="font-display text-2xl font-bold text-white">Request A-to-Z Assistance</h3>
+                        <p class="text-slate-400 text-sm mt-1">Fill out your personal and project details below so our team can prepare your tailored plan.</p>
+                    </div>
+                    <div class="text-left md:text-right text-xs text-slate-300 bg-white/5 p-3.5 rounded-2xl border border-white/10 shrink-0">
+                        <div class="font-semibold text-white mb-1">Direct Agency Desk:</div>
+                        <div><i class="fa-solid fa-envelope text-cyan-400 mr-1.5"></i>kicksterime@gmail.com</div>
+                        <div class="mt-1"><i class="fa-solid fa-phone text-emerald-400 mr-1.5"></i>+212 6127-31788</div>
+                    </div>
+                </div>
+
+                <form id="client-service-form" onsubmit="handleClientSubmit(event)" class="space-y-6">
+                    <!-- Personal Information Row: First Name, Last Name, Date of Birth -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
+                        <div>
+                            <label for="client-firstname" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">
+                                First Name (Prénom) <span class="text-rose-400">*</span>
+                            </label>
+                            <input type="text" id="client-firstname" required placeholder="e.g., Youssef" class="w-full px-4 py-3.5 rounded-xl bg-obsidian/90 border border-white/15 text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400 transition">
+                        </div>
+
+                        <div>
+                            <label for="client-lastname" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">
+                                Last Name (Nom) <span class="text-rose-400">*</span>
+                            </label>
+                            <input type="text" id="client-lastname" required placeholder="e.g., Alami" class="w-full px-4 py-3.5 rounded-xl bg-obsidian/90 border border-white/15 text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400 transition">
+                        </div>
+
+                        <div>
+                            <label for="client-dob" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">
+                                Date of Birth <span class="text-rose-400">*</span>
+                            </label>
+                            <input type="date" id="client-dob" required class="w-full px-4 py-3.5 rounded-xl bg-obsidian/90 border border-white/15 text-white focus:outline-none focus:border-cyan-400 transition">
+                        </div>
+                    </div>
+
+                    <!-- Contact Information Row -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        <div>
+                            <label for="client-email" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">
+                                Your Email Address <span class="text-rose-400">*</span>
+                            </label>
+                            <input type="email" id="client-email" required placeholder="you@example.com" class="w-full px-4 py-3.5 rounded-xl bg-obsidian/90 border border-white/15 text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400 transition">
+                        </div>
+
+                        <div>
+                            <label for="client-phone" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">
+                                Phone / WhatsApp Number <span class="text-rose-400">*</span>
+                            </label>
+                            <input type="tel" id="client-phone" required placeholder="+212 6XX-XXXXXX" class="w-full px-4 py-3.5 rounded-xl bg-obsidian/90 border border-white/15 text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400 transition">
+                        </div>
+                    </div>
+
+                    <!-- Service Selection -->
+                    <div>
+                        <label for="client-service" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">
+                            Service You Need <span class="text-rose-400">*</span>
+                        </label>
+                        <select id="client-service" required class="w-full px-4 py-3.5 rounded-xl bg-obsidian/90 border border-white/15 text-white focus:outline-none focus:border-cyan-400 transition">
+                            <option value="Content Creation Launch (A-Z)">Content Creation Launch (A-Z)</option>
+                            <option value="Website & Platform Creation">Website & Platform Creation</option>
+                            <option value="Video Editing & Montage">Video Editing & Montage</option>
+                            <option value="Daily & Weekly Planning">Daily & Weekly Planning (Plans de jour / semaine)</option>
+                            <option value="Business & Society Services">Business & Society Services</option>
+                            <option value="Full Personal & Agency Assistance">Full Personal & Agency Assistance</option>
+                            <option value="Custom Multi-Service Package">Custom Multi-Service Package</option>
+                        </select>
+                    </div>
+
+                    <!-- Project Goals / Details -->
+                    <div>
+                        <label for="client-details" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">
+                            Tell Us About Your Project or Goals <span class="text-rose-400">*</span>
+                        </label>
+                        <textarea id="client-details" rows="4" required placeholder="Describe what you want to create, your timeline, or how our team can assist you from A to Z..." class="w-full px-4 py-3.5 rounded-xl bg-obsidian/90 border border-white/15 text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400 transition"></textarea>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button type="submit" class="w-full py-4 px-6 rounded-2xl font-bold text-base text-white bg-gradient-to-r from-cyan-500 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500 shadow-xl shadow-cyan-500/25 flex items-center justify-center gap-3 transition">
+                        <i class="fa-solid fa-paper-plane"></i>
+                        <span>Prepare & Send Service Request</span>
+                    </button>
+                </form>
+
+                <!-- Generated Client Dispatch Card (Appears on Form Submit) -->
+                <div id="client-dispatch-box" class="hidden mt-8 p-6 rounded-2xl bg-cyan-950/40 border border-cyan-400/40">
+                    <div class="flex items-center gap-3 text-cyan-300 font-bold text-lg mb-2">
+                        <i class="fa-solid fa-circle-check text-xl"></i>
+                        <span>Your BO-SOL Service Request is Ready!</span>
+                    </div>
+                    <p class="text-sm text-slate-300 mb-4">
+                        Send your formatted request directly to our team via Email or WhatsApp with one click below:
+                    </p>
+                    <pre id="client-summary-preview" class="p-4 rounded-xl bg-obsidian/90 border border-white/10 text-xs text-slate-300 whitespace-pre-wrap font-mono mb-5"></pre>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <a id="client-mailto-link" href="#" class="py-3.5 px-4 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-obsidian font-bold text-sm flex items-center justify-center gap-2 transition">
+                            <i class="fa-solid fa-envelope"></i>
+                            <span>Send to kicksterime@gmail.com</span>
+                        </a>
+                        <a id="client-whatsapp-link" href="#" target="_blank" rel="noopener noreferrer" class="py-3.5 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-obsidian font-bold text-sm flex items-center justify-center gap-2 transition">
+                            <i class="fa-brands fa-whatsapp text-lg"></i>
+                            <span>Send via WhatsApp</span>
+                        </a>
+                        <button onclick="copyGeneratedText('client-summary-preview')" class="py-3.5 px-4 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-sm flex items-center justify-center gap-2 transition">
+                            <i class="fa-solid fa-copy"></i>
+                            <span>Copy Request Text</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PANEL 2: JOB APPLICATION / CAREERS PORTAL -->
+            <div id="panel-career" class="hidden glass-panel rounded-3xl p-6 sm:p-10 border border-amber-500/25 shadow-2xl">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 mb-8 border-b border-white/10">
+                    <div>
+                        <span class="inline-block px-3 py-1 rounded-full bg-amber-500/15 text-amber-300 text-xs font-bold mb-2">Careers at BO-SOL</span>
+                        <h3 class="font-display text-2xl font-bold text-white">Apply to Join Our Team</h3>
+                        <p class="text-slate-400 text-sm mt-1">Are you skilled in editing, web development, design, or client assistance? Send your application directly to us.</p>
+                    </div>
+                    <div class="text-left md:text-right text-xs text-slate-300 bg-white/5 p-3.5 rounded-2xl border border-white/10 shrink-0">
+                        <div class="font-semibold text-amber-300 mb-1">Recruitment Contact:</div>
+                        <div><i class="fa-solid fa-envelope text-amber-400 mr-1.5"></i>kicksterime@gmail.com</div>
+                        <div class="mt-1"><i class="fa-solid fa-phone text-emerald-400 mr-1.5"></i>+212 6127-31788</div>
+                    </div>
+                </div>
+
+                <!-- Direct Quick Apply Cards (Email & Phone) -->
+                <div class="grid sm:grid-cols-2 gap-4 mb-8">
+                    <div class="p-4 rounded-2xl bg-obsidian/80 border border-white/10 flex items-center justify-between gap-3">
+                        <div class="flex items-center gap-3 overflow-hidden">
+                            <div class="w-11 h-11 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center text-lg shrink-0">
+                                <i class="fa-solid fa-envelope-open-text"></i>
+                            </div>
+                            <div class="overflow-hidden">
+                                <div class="text-xs text-slate-400">Send CV / Portfolio via Email</div>
+                                <div class="text-sm font-bold text-white truncate">kicksterime@gmail.com</div>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2 shrink-0">
+                            <button onclick="copyText('kicksterime@gmail.com', 'Recruitment Email')" class="p-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 transition" title="Copy Email">
+                                <i class="fa-solid fa-copy"></i>
+                            </button>
+                            <a href="mailto:kicksterime@gmail.com?subject=Job%20Application%20-%20BO-SOL" class="px-3.5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-obsidian font-bold text-xs transition">
+                                Email Now
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-obsidian/80 border border-white/10 flex items-center justify-between gap-3">
+                        <div class="flex items-center gap-3">
+                            <div class="w-11 h-11 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center text-lg shrink-0">
+                                <i class="fa-brands fa-whatsapp text-xl"></i>
+                            </div>
+                            <div>
+                                <div class="text-xs text-slate-400">Direct Phone / WhatsApp</div>
+                                <div class="text-sm font-bold text-white">+212 6127-31788</div>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2 shrink-0">
+                            <button onclick="copyText('+212 6127-31788', 'Phone Number')" class="p-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 transition" title="Copy Phone">
+                                <i class="fa-solid fa-copy"></i>
+                            </button>
+                            <a href="https://wa.me/212612731788?text=Hello%20BO-SOL%2C%20I%20would%20like%20to%20apply%20for%20a%20position%20on%20your%20team." target="_blank" rel="noopener noreferrer" class="px-3.5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-obsidian font-bold text-xs transition">
+                                WhatsApp
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Interactive Job Application Builder Form -->
+                <form id="career-apply-form" onsubmit="handleCareerSubmit(event)" class="space-y-6">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        <div>
+                            <label for="applicant-name" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">
+                                Full Name <span class="text-rose-400">*</span>
+                            </label>
+                            <input type="text" id="applicant-name" required placeholder="Your First & Last Name" class="w-full px-4 py-3.5 rounded-xl bg-obsidian/90 border border-white/15 text-white placeholder-slate-500 focus:outline-none focus:border-amber-400 transition">
+                        </div>
+
+                        <div>
+                            <label for="applicant-phone" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">
+                                Phone / WhatsApp <span class="text-rose-400">*</span>
+                            </label>
+                            <input type="tel" id="applicant-phone" required placeholder="+212 6XX-XXXXXX" class="w-full px-4 py-3.5 rounded-xl bg-obsidian/90 border border-white/15 text-white placeholder-slate-500 focus:outline-none focus:border-amber-400 transition">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        <div>
+                            <label for="applicant-role" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">
+                                Specialty / Role Applying For <span class="text-rose-400">*</span>
+                            </label>
+                            <select id="applicant-role" required class="w-full px-4 py-3.5 rounded-xl bg-obsidian/90 border border-white/15 text-white focus:outline-none focus:border-amber-400 transition">
+                                <option value="Video Editor & Montage Specialist">Video Editor & Montage Specialist</option>
+                                <option value="Web Developer / UI Designer">Web Developer / UI Designer</option>
+                                <option value="Content Creation & Social Media Manager">Content Creation & Social Media Manager</option>
+                                <option value="Project Planner & Virtual Assistant">Project Planner & Virtual Assistant</option>
+                                <option value="Graphic Designer / Thumbnail Artist">Graphic Designer / Thumbnail Artist</option>
+                                <option value="Other Creative / Technical Role">Other Creative / Technical Role</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="applicant-portfolio" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">
+                                Portfolio / Google Drive / Social Link
+                            </label>
+                            <input type="text" id="applicant-portfolio" placeholder="https://..." class="w-full px-4 py-3.5 rounded-xl bg-obsidian/90 border border-white/15 text-white placeholder-slate-500 focus:outline-none focus:border-amber-400 transition">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="applicant-pitch" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">
+                            Your Experience & Why You Want to Join BO-SOL <span class="text-rose-400">*</span>
+                        </label>
+                        <textarea id="applicant-pitch" rows="3" required placeholder="Briefly share your skills, tools you master, and availability..." class="w-full px-4 py-3.5 rounded-xl bg-obsidian/90 border border-white/15 text-white placeholder-slate-500 focus:outline-none focus:border-amber-400 transition"></textarea>
+                    </div>
+
+                    <button type="submit" class="w-full py-4 px-6 rounded-2xl font-bold text-base text-obsidian bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-300 hover:to-orange-400 shadow-xl shadow-amber-500/20 flex items-center justify-center gap-3 transition">
+                        <i class="fa-solid fa-paper-plane"></i>
+                        <span>Generate & Send Job Application</span>
+                    </button>
+                </form>
+
+                <!-- Generated Career Dispatch Card -->
+                <div id="career-dispatch-box" class="hidden mt-8 p-6 rounded-2xl bg-amber-950/30 border border-amber-400/40">
+                    <div class="flex items-center gap-3 text-amber-300 font-bold text-lg mb-2">
+                        <i class="fa-solid fa-circle-check text-xl"></i>
+                        <span>Your Job Application is Ready to Send!</span>
+                    </div>
+                    <p class="text-sm text-slate-300 mb-4">
+                        Click below to deliver your application directly to BO-SOL recruitment:
+                    </p>
+                    <pre id="career-summary-preview" class="p-4 rounded-xl bg-obsidian/90 border border-white/10 text-xs text-slate-300 whitespace-pre-wrap font-mono mb-5"></pre>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <a id="career-mailto-link" href="#" class="py-3.5 px-4 rounded-xl bg-amber-400 hover:bg-amber-300 text-obsidian font-bold text-sm flex items-center justify-center gap-2 transition">
+                            <i class="fa-solid fa-envelope"></i>
+                            <span>Email kicksterime@gmail.com</span>
+                        </a>
+                        <a id="career-whatsapp-link" href="#" target="_blank" rel="noopener noreferrer" class="py-3.5 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-obsidian font-bold text-sm flex items-center justify-center gap-2 transition">
+                            <i class="fa-brands fa-whatsapp text-lg"></i>
+                            <span>Send via WhatsApp</span>
+                        </a>
+                        <button onclick="copyGeneratedText('career-summary-preview')" class="py-3.5 px-4 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-sm flex items-center justify-center gap-2 transition">
+                            <i class="fa-solid fa-copy"></i>
+                            <span>Copy Application</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Direct Contact & Footer -->
+    <footer id="contact" class="pt-16 pb-12 bg-obsidian">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-12 gap-10 pb-12 border-b border-white/10">
+                <!-- Brand Bio -->
+                <div class="md:col-span-5">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-9 h-9 rounded-lg bg-[#09090B] border border-white/15 overflow-hidden flex items-center justify-center shrink-0">
+                            <img src="BO-SOL.jpeg" alt="BO-SOL" class="w-full h-full object-cover object-[50%_28%] scale-125" onerror="this.style.display='none'">
+                        </div>
+                        <span class="font-display font-extrabold text-2xl tracking-[0.1em] text-white">BO-SOL</span>
+                        <span class="px-2.5 py-0.5 rounded-md bg-cyan-500/15 text-cyan-400 text-xs font-bold">A-to-Z Agency</span>
+                    </div>
+                    <p class="text-slate-400 text-sm leading-relaxed max-w-md mb-6">
+                        Empowering creators and businesses with seamless end-to-end assistance. From content creation and web development to video montage and structured weekly planning, our dedicated specialists bring your vision to life.
+                    </p>
+                </div>
+
+                <!-- Quick Navigation -->
+                <div class="md:col-span-3">
+                    <h4 class="font-display font-bold text-white text-sm uppercase tracking-wider mb-4">Quick Links</h4>
+                    <ul class="space-y-2.5 text-sm text-slate-400">
+                        <li><a href="#about" class="hover:text-cyan-400 transition">About BO-SOL</a></li>
+                        <li><a href="#services" class="hover:text-cyan-400 transition">Our A-to-Z Services</a></li>
+                        <li><a href="#action-portal" onclick="switchTab('client')" class="hover:text-cyan-400 transition">Request a Service</a></li>
+                        <li><a href="#action-portal" onclick="switchTab('career')" class="hover:text-amber-400 transition">Careers / Join Our Team</a></li>
+                    </ul>
+                </div>
+
+                <!-- Direct Contact Details -->
+                <div class="md:col-span-4">
+                    <h4 class="font-display font-bold text-white text-sm uppercase tracking-wider mb-4">Direct Contact</h4>
+                    <div class="space-y-3">
+                        <a href="mailto:kicksterime@gmail.com" class="flex items-center gap-3 p-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 transition">
+                            <div class="w-9 h-9 rounded-lg bg-cyan-500/20 text-cyan-400 flex items-center justify-center">
+                                <i class="fa-solid fa-envelope"></i>
+                            </div>
+                            <div>
+                                <div class="text-xs text-slate-400">Official Email</div>
+                                <div class="text-sm font-semibold text-white">kicksterime@gmail.com</div>
+                            </div>
+                        </a>
+
+                        <a href="tel:+212612731788" class="flex items-center gap-3 p-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 transition">
+                            <div class="w-9 h-9 rounded-lg bg-emerald-500/20 text-emerald-400 flex items-center justify-center">
+                                <i class="fa-solid fa-phone"></i>
+                            </div>
+                            <div>
+                                <div class="text-xs text-slate-400">Phone & WhatsApp</div>
+                                <div class="text-sm font-semibold text-white">+212 6127-31788</div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+                <p>&copy; <span id="current-year"></span> BO-SOL Agency. All rights reserved.</p>
+                <p>Built for seamless Content Creation & Digital Excellence.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Interactive JavaScript Logic -->
+    <script>
+        // Set Current Year
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+
+        // Mobile Navigation Toggle
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        // Switch Between Option 1 (Client Service Request) & Option 2 (Apply for a Job)
+        function switchTab(tabName) {
+            const clientBtn = document.getElementById('tab-client-btn');
+            const careerBtn = document.getElementById('tab-career-btn');
+            const clientPanel = document.getElementById('panel-client');
+            const careerPanel = document.getElementById('panel-career');
+
+            if (tabName === 'client') {
+                clientPanel.classList.remove('hidden');
+                careerPanel.classList.add('hidden');
+
+                clientBtn.className = 'py-4 px-6 rounded-xl font-bold text-sm sm:text-base flex items-center justify-center gap-3 transition bg-gradient-to-r from-cyan-500 to-indigo-600 text-white shadow-lg shadow-cyan-500/20';
+                careerBtn.className = 'py-4 px-6 rounded-xl font-bold text-sm sm:text-base flex items-center justify-center gap-3 transition text-slate-300 hover:text-white hover:bg-white/5';
+            } else {
+                careerPanel.classList.remove('hidden');
+                clientPanel.classList.add('hidden');
+
+                careerBtn.className = 'py-4 px-6 rounded-xl font-bold text-sm sm:text-base flex items-center justify-center gap-3 transition bg-gradient-to-r from-amber-400 to-orange-500 text-obsidian shadow-lg shadow-amber-500/20';
+                clientBtn.className = 'py-4 px-6 rounded-xl font-bold text-sm sm:text-base flex items-center justify-center gap-3 transition text-slate-300 hover:text-white hover:bg-white/5';
+            }
+        }
+
+        // Pre-select Service from Service Cards and Scroll to Form
+        function selectServiceAndScroll(serviceName) {
+            switchTab('client');
+            const selectEl = document.getElementById('client-service');
+            if (selectEl) {
+                selectEl.value = serviceName;
+            }
+            const portal = document.getElementById('action-portal');
+            if (portal) {
+                portal.scrollIntoView({ behavior: 'smooth' });
+            }
+            showToast(`Selected "${serviceName}". Complete your details below!`, 'info');
+        }
+
+        // Handle Client Service Request Form Submission
+        function handleClientSubmit(event) {
+            event.preventDefault();
+
+            const firstName = document.getElementById('client-firstname').value.trim();
+            const lastName = document.getElementById('client-lastname').value.trim();
+            const dob = document.getElementById('client-dob').value;
+            const email = document.getElementById('client-email').value.trim();
+            const phone = document.getElementById('client-phone').value.trim();
+            const service = document.getElementById('client-service').value;
+            const details = document.getElementById('client-details').value.trim();
+
+            const formattedMessage = 
+`NEW BO-SOL SERVICE REQUEST
+=============================
+First Name (Prénom): ${firstName}
+Last Name (Nom): ${lastName}
+Date of Birth: ${dob}
+Email: ${email}
+Phone / WhatsApp: ${phone}
+Requested Service: ${service}
+
+Project Details & Goals:
+${details}`;
+
+            // Display Summary Preview
+            const previewEl = document.getElementById('client-summary-preview');
+            previewEl.textContent = formattedMessage;
+
+            // Configure Mailto & WhatsApp Direct Links
+            const subject = encodeURIComponent(`BO-SOL Service Request: ${service} - ${firstName} ${lastName}`);
+            const body = encodeURIComponent(formattedMessage);
+            document.getElementById('client-mailto-link').href = `mailto:kicksterime@gmail.com?subject=${subject}&body=${body}`;
+            document.getElementById('client-whatsapp-link').href = `https://wa.me/212612731788?text=${body}`;
+
+            // Reveal Dispatch Box
+            const dispatchBox = document.getElementById('client-dispatch-box');
+            dispatchBox.classList.remove('hidden');
+            dispatchBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+            showToast('Service request formatted! Choose Email or WhatsApp to send.', 'success');
+        }
+
+        // Handle Career / Job Application Form Submission
+        function handleCareerSubmit(event) {
+            event.preventDefault();
+
+            const fullName = document.getElementById('applicant-name').value.trim();
+            const phone = document.getElementById('applicant-phone').value.trim();
+            const role = document.getElementById('applicant-role').value;
+            const portfolio = document.getElementById('applicant-portfolio').value.trim() || 'Not provided';
+            const pitch = document.getElementById('applicant-pitch').value.trim();
+
+            const formattedApplication = 
+`BO-SOL TEAM JOB APPLICATION
+=============================
+Applicant Name: ${fullName}
+Phone / WhatsApp: ${phone}
+Role / Specialty: ${role}
+Portfolio / Link: ${portfolio}
+
+Experience & Motivation:
+${pitch}`;
+
+            const previewEl = document.getElementById('career-summary-preview');
+            previewEl.textContent = formattedApplication;
+
+            const subject = encodeURIComponent(`Job Application (${role}) - ${fullName}`);
+            const body = encodeURIComponent(formattedApplication);
+            document.getElementById('career-mailto-link').href = `mailto:kicksterime@gmail.com?subject=${subject}&body=${body}`;
+            document.getElementById('career-whatsapp-link').href = `https://wa.me/212612731788?text=${body}`;
+
+            const dispatchBox = document.getElementById('career-dispatch-box');
+            dispatchBox.classList.remove('hidden');
+            dispatchBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+            showToast('Application ready! Send via Email or WhatsApp below.', 'success');
+        }
+
+        // Reliable Copy-to-Clipboard Utility (Uses execCommand fallback for iFrames)
+        function copyText(text, label = 'Text') {
+            const tempInput = document.createElement('textarea');
+            tempInput.value = text;
+            tempInput.style.position = 'fixed';
+            tempInput.style.opacity = '0';
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+                showToast(`${label} copied to clipboard: ${text}`, 'success');
+            } catch (err) {
+                showToast(`Could not copy automatically. Please copy manually: ${text}`, 'error');
+            }
+            document.body.removeChild(tempInput);
+        }
+
+        function copyGeneratedText(elementId) {
+            const text = document.getElementById(elementId).textContent;
+            copyText(text, 'Formatted summary');
+        }
+
+        // Non-blocking Custom Toast Notification
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+
+            let borderClass = 'border-cyan-500/40 bg-slate-900/95 text-cyan-200';
+            let iconClass = 'fa-circle-info text-cyan-400';
+
+            if (type === 'success') {
+                borderClass = 'border-emerald-500/40 bg-slate-900/95 text-emerald-200';
+                iconClass = 'fa-circle-check text-emerald-400';
+            } else if (type === 'error') {
+                borderClass = 'border-rose-500/40 bg-slate-900/95 text-rose-200';
+                iconClass = 'fa-triangle-exclamation text-rose-400';
+            }
+
+            toast.className = `pointer-events-auto flex items-center gap-3 px-4 py-3.5 rounded-2xl border shadow-2xl backdrop-blur-md text-xs sm:text-sm font-medium max-w-sm transition-all duration-300 transform translate-y-2 opacity-0 ${borderClass}`;
+            toast.innerHTML = `
+                <i class="fa-solid ${iconClass} text-base shrink-0"></i>
+                <span>${message}</span>
+            `;
+
+            container.appendChild(toast);
+
+            // Trigger entrance animation
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            });
+
+            // Auto remove after 4 seconds
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 4000);
+        }
+    </script>
+</body>
+</html>
